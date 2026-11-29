@@ -19,7 +19,15 @@
 
 <!-- 基礎・実装・発展のどれか1つに取り組めば完了です。 -->
 
-- 取り組んだレベル：基礎 / 実装 / 発展
+- 取り組んだレベル：基礎
 - やったこと：
-- 結果：
+    - mcp_server.py
+        →server.tool()(tools.get_lecture_summary)を追記
+    - uv run python -m app.mcp_agent --list-tools
+        →glossary_get_lecture_summaryが表示されることを確認
+    - uv run python -m app.mcp_agent --trace "第2回では何を学びますか？"
+        →glossary_get_lecture_summary({'lecture': 2})がコールされ、講義第2回の概要が返されることを確認
+- 結果：上記参照
 - 気づき・疑問：
+    - tools.pyでコードを実装しても、登録処理がなされない限り、agentはツールを利用できない。
+    - 登録されていないツールをコールするような攻撃手法はないのか気になった。
