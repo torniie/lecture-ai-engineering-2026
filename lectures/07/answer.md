@@ -4,20 +4,66 @@
 
 <!-- アカウント ID・メールアドレス・トークン・パスワード・画面の URL は書かないでください。`aws sts get-caller-identity` の `Arn` にはメールアドレスが含まれるので貼りません。plan は、problem.md の STEP 3 の手順 5 のコマンド（`terraform show -no-color day7.tfplan | sed ...`）の結果から貼ります。終わらなかった STEP は、空欄のままでかまいません。 -->
 
-- STEP 3 の plan の最後の行：
+- STEP 3 の plan の最後の行：Plan: 36 to add, 0 to change, 0 to destroy.
 - STEP 3 の plan のうち、`aws_lambda_function.chat` のブロック（`# aws_lambda_function.chat will be created` の行から、対応する `}` まで）：
+```
+# aws_lambda_function.chat will be created
+  + resource "aws_lambda_function" "chat" {
+      + architectures                  = (known after apply)
+      + arn                            = (known after apply)
+      + code_sha256                    = (known after apply)
+      + filename                       = "./.build/chat_lambda.zip"
+      + function_name                  = "simplechat-chat"
+      + handler                        = "index.lambda_handler"
+      + id                             = (known after apply)
+      + invoke_arn                     = (known after apply)
+      + last_modified                  = (known after apply)
+      + memory_size                    = 128
+      + package_type                   = "Zip"
+      + publish                        = false
+      + qualified_arn                  = (known after apply)
+      + qualified_invoke_arn           = (known after apply)
+      + region                         = "us-east-1"
+      + reserved_concurrent_executions = -1
+      + response_streaming_invoke_arn  = (known after apply)
+      + role                           = (known after apply)
+      + runtime                        = "python3.14"
+      + signing_job_arn                = (known after apply)
+      + signing_profile_version_arn    = (known after apply)
+      + skip_destroy                   = false
+      + source_code_hash               = "97za2F2JQ5p2DkQFhVZZKgsRebHPG5rElraaqnXIPoM="
+      + source_code_size               = (known after apply)
+      + tags_all                       = {
+          + "Environment" = "Dev"
+          + "ManagedBy"   = "Terraform"
+          + "Project"     = "simplechat"
+        }
+      + timeout                        = 30
+      + version                        = (known after apply)
 
-```text
+      + environment {
+          + variables = {
+              + "MODEL_ID"                = "us.amazon.nova-lite-v1:0"
+              + "SHARED_BEDROCK_ROLE_ARN" = "arn:aws:iam::<ACCOUNT_ID>:role/simplechat-shared-bedrock"
+            }
+        }
 
+      + ephemeral_storage (known after apply)
+
+      + logging_config (known after apply)
+
+      + tracing_config (known after apply)
+    }
 ```
 
-- STEP 4 の apply の最後の行：
-- STEP 4 の `cloudfront_distribution_id`：
-- STEP 5 のログイン前の API の結果（`curl` の 1 行目）：
+- STEP 4 の apply の最後の行：website_bucket_name = "simplechat-web-ad98b36c29aa057fd479be883a"
+- STEP 4 の `cloudfront_distribution_id`：cloudfront_distribution_id = "E36V9KEBZX1RU4"
+- STEP 5 のログイン前の API の結果（`curl` の 1 行目）：HTTP/2 401 
 - STEP 5 の Lambda のログ（STEP 5 の手順 7 のコマンドで表示された行）：
-
-```text
-
+```
+2026-12-20T06:31:22.013000+00:00 2026/12/20/[$LATEST]6c0528ef5eec453699124b175291e443 Using model: us.amazon.nova-lite-v1:0
+2026-12-20T06:31:23.823000+00:00 2026/12/20/[$LATEST]6c0528ef5eec453699124b175291e443 Bedrock response: {"output": {"message": {"content": [{"text": "CloudFrontは、Amazon Web Services（AWS）が提供するコンテンツ配信ネットワーク（CDN）サービスです。CDNは、ウェブサイトやアプリケーションのコンテンツを世界中のユーザーに高速かつ安全に配信するための分散型ネットワークです。\n\nCloudFrontは、ユーザーがリクエストしたコンテンツを、ユーザーに最も近いAWSのEdge Location（エッジロケーション）から提供します。これにより、コンテンツの読み込み時間が短縮され、ユーザー体験が向上します。また、CloudFrontはSSL/TLS暗号化を使用して、コンテンツの転送中のセキュリティを確保します。\n\nCloudFrontは、静的コンテンツ（画像、ビデオ、CSS、JavaScriptなど）と動的コンテンツ（API呼び出しやデータベースクエリなど）の両方を配信できます。また、カスタムオリジン（コンテンツの元の場所）を指定して、コンテンツをCloudFront経由で配信することもできます。\n\nCloudFrontは、使用量に基づいて課金されるペイ・アズ・ユーモデルで提供されます。つまり、使用した分だけ支払うことができます。また、CloudFrontは他のAWSサービスと統合されており、セキュリティ、監視、自動スケーリングなど、幅広い機能を提供します。\n\nCloudFrontは、ウェブサイトやアプリケーションのパフォーマンスを向上させ、グローバルなユーザーベースにコンテンツを効率的に配信するための強力なツールです。ウェブサイトやアプリケーションのパフォーマンス向上やグローバルな展開を検討している場合は、CloudFrontの使用を検討する価値があります。"}], "role": "assistant"}}, "stopReason": "end_turn", "usage": {"inputTokens": 331, "outputTokens": 323, "totalTokens": 654, "cacheReadInputTokenCount": 0, "cacheWriteInputTokenCount": 0}}
+2026-12-20T06:31:23.838000+00:00 2026/12/20/[$LATEST]6c0528ef5eec453699124b175291e443 REPORT RequestId: 30a4fc4a-bd60-4c00-9deb-80dff7a42be9    Duration: 1825.06 ms    Billed Duration: 1826 ms        Memory Size: 128 MB       Max Memory Used: 91 MB
 ```
 
 - 気づき・疑問：
